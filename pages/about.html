@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | My Sweetie</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <div id="site-header-mount"></div>
+
+  <!-- EDITORIAL INTRO -->
+  <section class="section" style="padding-bottom:64px;">
+    <div class="container">
+      <div style="max-width:740px;">
+        <div class="kicker"><span class="kicker-dot"></span><span>About My Sweetie</span></div>
+        <h1 class="page-title">Menghadirkan Kehadiran Sosial yang Hangat, Aman, dan Bermakna.</h1>
+        <p class="lead">
+          My Sweetie adalah platform layanan pendamping sosial profesional yang terinspirasi dari budaya Rental Girlfriend Jepang (Kanojo, Okarishimasu), diadaptasi secara etis dan positif untuk menjawab kebutuhan masyarakat urban di Indonesia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE SPLIT -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="grid-2" style="align-items:center; gap:52px;">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span><span>Siapa Kami</span></div>
+          <h2 class="section-title" style="margin-bottom:16px;">Solusi Cerdas untuk Berbagai Momen Sosial</h2>
+          <p style="margin-bottom:16px;">
+            Di tengah rutinitas kota besar, banyak individu membutuhkan rekan bicara yang tulus, teman jalan-jalan di akhir pekan, atau partner berpenampilan rapi untuk menghadiri undangan acara formal seperti pernikahan dan reuni tanpa beban komitmen.
+          </p>
+          <p>
+            Melalui kurasi karakter yang selektif, transparansi tarif per jam, serta aturan tegas pertemuan di ruang publik, My Sweetie menjembatani Client dan Talent dalam pengalaman sosial yang sehat, suportif, dan bebas dari rasa canggung.
+          </p>
+        </div>
+
+        <div class="hero-editorial-visual">
+          <div class="editorial-frame">
+            <img src="../assets/images/talent/vianaa.jpeg" alt="Viana" style="object-position: center 52%;">
+            <div class="editorial-caption">
+              <strong>Viana, 20</strong>
+              <span>Taurus</span>
+            </div>
+          </div>
+          <div class="editorial-frame offset">
+            <img src="../assets/images/talent/arana-portrait.jpeg" alt="Arana" style="object-position: center 38%;">
+            <div class="editorial-caption">
+              <strong>Arana, 20</strong>
+              <span>Pisces</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 CORE VALUES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span><span>Nilai Utama</span></div>
+          <h2 class="section-title">Empat Pilar Kepercayaan My Sweetie</h2>
+        </div>
+      </div>
+      <div class="grid-4" id="about-pillars"></div>
+    </div>
+  </section>
+
+  <!-- ETHICAL BOUNDARIES -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span><span>Kode Etik Layanan</span></div>
+          <h2 class="section-title">Standar Profesional &amp; Batasan Pertemuan</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="minimal-card">
+          <h3 style="margin-bottom:16px;">Aktivitas yang Difasilitasi</h3>
+          <div class="check-list" id="allowed-list"></div>
+        </div>
+        <div class="minimal-card">
+          <h3 style="margin-bottom:16px;">Batasan Keamanan &amp; Privasi</h3>
+          <div class="check-list" id="boundary-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    MySweetie.renderHeader("about");
+    MySweetie.renderFooter();
+
+    const pillars = [
+      { ic: "shield", title: "Privasi Terlindungi", desc: "Data identitas sensitif dan nomor pribadi tidak pernah dibagikan secara publik." },
+      { ic: "users", title: "Kurasi Karakter", desc: "Setiap talent memiliki profil hobi, zodiak, dan pembawaan komunikasi yang jelas." },
+      { ic: "wallet", title: "Tarif Transparan", desc: "Biaya dihitung jelas per jam tanpa biaya tersembunyi di luar kesepakatan." },
+      { ic: "mapPin", title: "Wajib Ruang Publik", desc: "Pertemuan hanya dapat dijadwalkan di lokasi terbuka seperti kafe, mal, atau gedung acara." }
+    ];
+
+    document.getElementById("about-pillars").innerHTML = pillars.map(p => `
+      <div class="minimal-card">
+        <div class="icon-square">${MySweetie.icon(p.ic, "icon icon-lg")}</div>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      </div>
+    `).join("");
+
+    const allowed = [
+      "Pendampingan makan siang, ngopi di kafe, atau wisata kuliner.",
+      "Partner acara formal seperti kondangan, wisuda, dan makan malam kantor.",
+      "Aktivitas hobi bersama: menonton film, bermain arcade, melukis, dan hiking ringan.",
+      "Teman diskusi sehat dan pendengar aktif untuk mengisi waktu akhir pekan."
+    ];
+    const boundaries = [
+      "Dilarang mengadakan pertemuan di ruang tertutup atau lokasi privat.",
+      "Menjaga sikap saling menghormati, sopan santun, dan etika komunikasi.",
+      "Client dan Talent wajib mematuhi durasi jadwal yang telah disepakati.",
+      "Seluruh pembayaran dan penjadwalan tercatat resmi melalui platform."
+    ];
+
+    document.getElementById("allowed-list").innerHTML = allowed.map(txt => `
+      <div class="check-item">${MySweetie.icon("check", "icon icon-sm")}<span>${txt}</span></div>
+    `).join("");
+
+    document.getElementById("boundary-list").innerHTML = boundaries.map(txt => `
+      <div class="check-item">${MySweetie.icon("shield", "icon icon-sm")}<span>${txt}</span></div>
+    `).join("");
+  </script>
+</body>
+</html>

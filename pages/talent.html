@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent Showcase | My Sweetie</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <div id="site-header-mount"></div>
+
+  <main class="section" style="padding-top:64px;">
+    <div class="container">
+
+      <!-- Page Title -->
+      <div class="section-header" style="margin-bottom:32px;">
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span><span>Talent Showcase</span></div>
+          <h1 class="page-title" style="margin-bottom:10px;">Temukan Talent Pilihanmu</h1>
+          <p class="lead">Kenali profil lengkap 6 talent kami beserta usia, zodiak, hobi, dan kesesuaian agenda.</p>
+        </div>
+        <div id="talent-counter" style="font-size:0.88rem; font-weight:600; color:var(--text-muted);">Menampilkan 6 Talent</div>
+      </div>
+
+      <!-- Minimalist Search & Filter Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="search-box" id="search-box-wrap">
+            <input type="text" id="search-input" placeholder="Cari nama talent, zodiak, atau hobi..." oninput="renderShowcase()">
+          </div>
+
+          <select id="zodiac-filter" onchange="renderShowcase()">
+            <option value="">Semua Zodiak</option>
+            <option value="Cancer">Cancer</option>
+            <option value="Taurus">Taurus</option>
+            <option value="Aries">Aries</option>
+            <option value="Libra">Libra</option>
+            <option value="Pisces">Pisces</option>
+            <option value="Gemini">Gemini</option>
+          </select>
+
+          <select id="sort-select" onchange="renderShowcase()">
+            <option value="default">Urutan: Rekomendasi</option>
+            <option value="price-asc">Tarif Terendah</option>
+            <option value="price-desc">Tarif Tertinggi</option>
+            <option value="age-asc">Usia Termuda</option>
+          </select>
+        </div>
+
+        <div class="filter-tabs" id="hobby-tabs"></div>
+      </div>
+
+      <!-- Spacious 3-Column Talent Showcase Grid -->
+      <div class="talent-grid" id="talent-showcase-grid"></div>
+
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    MySweetie.renderHeader("talent");
+    MySweetie.renderFooter();
+
+    document.getElementById("search-box-wrap").insertAdjacentHTML("afterbegin", MySweetie.icon("search", "icon"));
+
+    const HOBBY_FILTERS = ["Semua", "Kuliner", "Traveling", "Gaming", "Memasak", "Hiking", "Renang", "Membaca", "Melukis", "Berkebun", "Debat"];
+    let activeHobby = "Semua";
+
+    function renderHobbyTabs() {
+      document.getElementById("hobby-tabs").innerHTML = HOBBY_FILTERS.map(h => `
+        <button type="button" class="tab-chip ${activeHobby === h ? 'active' : ''}" onclick="setHobby('${h}')">${h}</button>
+      `).join("");
+    }
+
+    function setHobby(h) {
+      activeHobby = h;
+      renderHobbyTabs();
+      renderShowcase();
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("zodiac-filter").value = "";
+      document.getElementById("sort-select").value = "default";
+      activeHobby = "Semua";
+      renderHobbyTabs();
+      renderShowcase();
+    }
+
+    function renderShowcase() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const zodiac = document.getElementById("zodiac-filter").value;
+      const sort = document.getElementById("sort-select").value;
+
+      let list = MySweetie.TALENTS.filter(t => {
+        const hay = [t.nama, t.zodiak, t.kota, t.tagline, t.bio, ...(t.hobi || [])].join(" ").toLowerCase();
+        const okQ = !q || hay.includes(q);
+        const okZ = !zodiac || t.zodiak.toLowerCase() === zodiac.toLowerCase();
+        const okH = activeHobby === "Semua" || (t.hobi || []).some(h => h.toLowerCase().includes(activeHobby.toLowerCase().slice(0, 5)));
+        return okQ && okZ && okH;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.tarif - b.tarif);
+      else if (sort === "price-desc") list.sort((a, b) => b.tarif - a.tarif);
+      else if (sort === "age-asc") list.sort((a, b) => a.umur - b.umur);
+
+      document.getElementById("talent-counter").textContent = `Menampilkan ${list.length} dari 6 Talent`;
+
+      const grid = document.getElementById("talent-showcase-grid");
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="minimal-card" style="grid-column:1 / -1; text-align:center; padding:56px 24px;">
+            <h3 style="margin-bottom:8px;">Tidak ada talent yang sesuai dengan filter</h3>
+            <p style="margin-bottom:20px;">Silakan ubah kata kunci atau reset filter untuk melihat seluruh talent.</p>
+            <button type="button" class="btn btn-primary" onclick="resetFilters()">Tampilkan Semua Talent</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(MySweetie.renderTalentCard).join("");
+    }
+
+    renderHobbyTabs();
+    renderShowcase();
+  </script>
+</body>
+</html>

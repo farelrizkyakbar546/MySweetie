@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member | My Sweetie</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <div id="site-header-mount"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="member-shell">
+
+        <!-- LEFT ASIDE -->
+        <div class="member-aside">
+          <div>
+            <div class="kicker"><span class="kicker-dot"></span><span>Member Area</span></div>
+            <h1 style="font-size:1.7rem; margin-bottom:12px;">Akses Keanggotaan My Sweetie</h1>
+            <p style="font-size:0.92rem; color:var(--text-body); margin-bottom:24px;">
+              Masuk atau daftarkan akun Member untuk menyimpan daftar Talent favorit, mengelola jadwal pertemuan, dan memantau riwayat transaksi secara rapi.
+            </p>
+            <div class="check-list" id="member-perks"></div>
+          </div>
+
+          <div style="padding-top:20px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--text-muted);">
+            Ingin bergabung menjadi bagian dari Talent kami?
+            <a href="join-us.html" style="color:var(--ink); font-weight:600; text-decoration:underline;">Buka halaman Join Us</a>
+          </div>
+        </div>
+
+        <!-- RIGHT: CLEAN SEGMENTED LOGIN / REGISTER -->
+        <div class="member-form-area">
+          <div class="segmented-control">
+            <button type="button" class="segmented-btn active" id="seg-login" onclick="switchTab('login')">Masuk</button>
+            <button type="button" class="segmented-btn" id="seg-register" onclick="switchTab('register')">Daftar Member</button>
+          </div>
+
+          <div class="inline-notice" id="member-notice"></div>
+
+          <!-- LOGIN FORM -->
+          <form id="form-login" onsubmit="handleMemberForm(event, 'login')">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Alamat Email</label>
+              <input type="email" id="login-email" required placeholder="nama@email.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-pass">Kata Sandi</label>
+              <input type="password" id="login-pass" required placeholder="Masukkan kata sandi">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; margin-bottom:22px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); cursor:pointer;">
+                <input type="checkbox" style="width:auto; margin:0;"> Ingat saya
+              </label>
+              <a href="#" onclick="switchTab('register'); return false;" style="color:var(--text-muted);">Belum punya akun?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Masuk ke Akun</button>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form id="form-register" style="display:none;" onsubmit="handleMemberForm(event, 'register')">
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Nama Lengkap</label>
+              <input type="text" id="reg-name" required placeholder="Nama lengkap Anda">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Alamat Email</label>
+              <input type="email" id="reg-email" required placeholder="nama@email.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-pass">Buat Kata Sandi</label>
+              <input type="password" id="reg-pass" minlength="6" required placeholder="Minimal 6 karakter">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Buat Akun Member</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    MySweetie.renderHeader("member");
+    MySweetie.renderFooter();
+
+    const perks = [
+      "Proses pengajuan jadwal pertemuan yang lebih ringkas.",
+      "Penyimpanan riwayat transaksi dan catatan lokasi publik.",
+      "Akses penuh ke seluruh profil dan ketersediaan 6 Talent.",
+      "Jaminan kerahasiaan data akun bagi seluruh Member."
+    ];
+    document.getElementById("member-perks").innerHTML = perks.map(p => `
+      <div class="check-item">${MySweetie.icon("check", "icon icon-sm")}<span>${p}</span></div>
+    `).join("");
+
+    function switchTab(mode) {
+      document.getElementById("seg-login").classList.toggle("active", mode === "login");
+      document.getElementById("seg-register").classList.toggle("active", mode === "register");
+      document.getElementById("form-login").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("form-register").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("member-notice").classList.remove("show");
+    }
+
+    function handleMemberForm(e, mode) {
+      e.preventDefault();
+      const notice = document.getElementById("member-notice");
+      const text = mode === "login"
+        ? "Sesi Member siap digunakan. Kamu dapat langsung menjelajahi halaman Talent."
+        : "Akun Member baru berhasil dicatat. Silakan lanjutkan memilih Talent.";
+      notice.innerHTML = `${MySweetie.icon("check", "icon icon-sm")}<span>${text}</span>`;
+      notice.classList.add("show");
+    }
+  </script>
+</body>
+</html>

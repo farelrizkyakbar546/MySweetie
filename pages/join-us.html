@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us | My Sweetie</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <div id="site-header-mount"></div>
+
+  <!-- HEADER -->
+  <section class="section" style="padding-bottom:56px;">
+    <div class="container">
+      <div style="max-width:720px;">
+        <div class="kicker"><span class="kicker-dot"></span><span>Join Us</span></div>
+        <h1 class="page-title">Bergabung Sebagai Talent My Sweetie.</h1>
+        <p class="lead">
+          Punya kepribadian ramah, komunikasi yang menyenangkan, dan suka bertemu suasana baru? Jadilah bagian dari Talent terkurasi kami dengan jadwal kerja fleksibel dan sistem keamanan yang jelas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 BENEFITS -->
+  <section class="section section-subtle" style="padding:64px 0;">
+    <div class="container">
+      <div class="grid-3" id="join-benefits"></div>
+    </div>
+  </section>
+
+  <!-- CRITERIA + APPLICATION FORM -->
+  <section class="section">
+    <div class="container">
+      <div class="detail-split">
+        <!-- LEFT: Requirements & Process -->
+        <div>
+          <div class="kicker"><span class="kicker-dot"></span><span>Kualifikasi &amp; Alur</span></div>
+          <h2 class="section-title" style="margin-bottom:18px;">Kriteria Dasar &amp; Tahapan Seleksi</h2>
+          <p style="margin-bottom:24px;">
+            Kami menjaga kualitas pengalaman sosial di My Sweetie dengan memastikan setiap Talent memiliki komunikasi yang baik, menghargai batasan profesional, dan nyaman beraktivitas di tempat umum.
+          </p>
+
+          <div class="minimal-card" style="margin-bottom:24px;">
+            <h3 style="margin-bottom:14px;">Persyaratan Umum</h3>
+            <div class="check-list" id="join-criteria"></div>
+          </div>
+
+          <div class="minimal-card" style="background:var(--bg-subtle);">
+            <h3 style="margin-bottom:14px;">Alur Pendaftaran</h3>
+            <div style="display:grid; gap:14px;">
+              <div><strong>01. Isi Formulir Profil</strong><p style="font-size:0.88rem; color:var(--text-muted);">Lengkapi data diri, zodiak, hobi, serta perkenalan singkat dirimu.</p></div>
+              <div><strong>02. Wawancara Singkat</strong><p style="font-size:0.88rem; color:var(--text-muted);">Tim kurasi akan menghubungi untuk sesi obrolan daring dan verifikasi identitas.</p></div>
+              <div><strong>03. Aktivasi Katalog</strong><p style="font-size:0.88rem; color:var(--text-muted);">Setelah disetujui, profilmu tampil di halaman Talent dan siap menerima jadwal.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Application Form -->
+        <div class="minimal-card" style="padding:34px;">
+          <h2 style="font-size:1.4rem; margin-bottom:6px;">Formulir Pendaftaran Talent</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:22px;">Seluruh data dijaga kerahasiaannya oleh tim kurasi internal.</p>
+
+          <div class="inline-notice" id="join-success-notice"></div>
+
+          <form onsubmit="submitTalentApplication(event)" id="join-form">
+            <div class="grid-2" style="gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="j-nama">Nama Panggilan</label>
+                <input type="text" id="j-nama" required placeholder="Contoh: Nadia">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="j-umur">Usia</label>
+                <input type="number" id="j-umur" min="18" max="35" required placeholder="21">
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="j-zodiak">Zodiak</label>
+                <select id="j-zodiak" required>
+                  <option value="">Pilih Zodiak</option>
+                  <option value="Aries">Aries</option>
+                  <option value="Taurus">Taurus</option>
+                  <option value="Gemini">Gemini</option>
+                  <option value="Cancer">Cancer</option>
+                  <option value="Leo">Leo</option>
+                  <option value="Virgo">Virgo</option>
+                  <option value="Libra">Libra</option>
+                  <option value="Scorpio">Scorpio</option>
+                  <option value="Sagittarius">Sagittarius</option>
+                  <option value="Capricorn">Capricorn</option>
+                  <option value="Aquarius">Aquarius</option>
+                  <option value="Pisces">Pisces</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="j-kota">Domisili Kota</label>
+                <input type="text" id="j-kota" required placeholder="Jakarta Selatan">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="j-email">Email / Kontak Aktif</label>
+              <input type="email" id="j-email" required placeholder="nama@email.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="j-hobi">Hobi &amp; Minat Utama</label>
+              <input type="text" id="j-hobi" required placeholder="Contoh: Kuliner, Traveling, Membaca">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="j-bio">Ceritakan Kepribadianmu Secara Singkat</label>
+              <textarea id="j-bio" rows="4" required placeholder="Jelaskan gaya komunikasi atau aktivitas favorit yang ingin kamu tawarkan kepada Client..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Kirim Pendaftaran Talent</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    MySweetie.renderHeader("join-us");
+    MySweetie.renderFooter();
+
+    const benefits = [
+      { ic: "calendar", title: "Jadwal Sepenuhnya Fleksibel", desc: "Atur sendiri hari dan jam ketersediaanmu menyesuaikan jadwal kuliah atau pekerjaan utama." },
+      { ic: "wallet", title: "Penghasilan Transparan", desc: "Tentukan tarif per jam yang sesuai dan terima pembagian komisi secara adil dan tercatat." },
+      { ic: "shield", title: "Perlindungan Privasi Penuh", desc: "Data kontak pribadi tidak pernah dipublikasikan dan seluruh pertemuan wajib di area publik." }
+    ];
+    document.getElementById("join-benefits").innerHTML = benefits.map(b => `
+      <div class="minimal-card">
+        <div class="icon-square">${MySweetie.icon(b.ic, "icon icon-lg")}</div>
+        <h3>${b.title}</h3>
+        <p>${b.desc}</p>
+      </div>
+    `).join("");
+
+    const criteria = [
+      "Berusia minimal 18 hingga 30 tahun dan berdomisili di area layanan.",
+      "Memiliki kemampuan komunikasi yang sopan, ramah, dan terbuka.",
+      "Berpenampilan rapi dan bersedia menjaga ketepatan waktu.",
+      "Mematuhi kode etik pertemuan hanya di ruang publik."
+    ];
+    document.getElementById("join-criteria").innerHTML = criteria.map(c => `
+      <div class="check-item">${MySweetie.icon("check", "icon icon-sm")}<span>${c}</span></div>
+    `).join("");
+
+    function submitTalentApplication(e) {
+      e.preventDefault();
+      const nama = document.getElementById("j-nama").value.trim();
+      const box = document.getElementById("join-success-notice");
+      box.innerHTML = `${MySweetie.icon("check", "icon icon-sm")}<span>Terima kasih, <strong>${MySweetie.esc(nama)}</strong>. Lamaran Talent kamu telah diterima untuk tahap kurasi awal.</span>`;
+      box.classList.add("show");
+      document.getElementById("join-form").reset();
+    }
+  </script>
+</body>
+</html>

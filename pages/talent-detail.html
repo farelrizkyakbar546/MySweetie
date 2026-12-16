@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Talent | My Sweetie</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <div id="site-header-mount"></div>
+
+  <main class="section" style="padding-top:44px;">
+    <div class="container">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:32px;">
+        <a href="talent.html" class="btn btn-outline btn-sm" id="back-link">
+          <span>Kembali ke Talent</span>
+        </a>
+        <div class="filter-tabs" id="talent-quick-tabs"></div>
+      </div>
+
+      <div class="detail-split">
+        <!-- LEFT: Portrait & Bio -->
+        <div id="detail-left"></div>
+
+        <!-- RIGHT: Clean Reservation Form -->
+        <aside class="reservation-panel">
+          <div class="kicker" style="margin-bottom:8px;"><span class="kicker-dot"></span><span>Reservasi Jadwal</span></div>
+          <h2 style="font-size:1.35rem; margin-bottom:6px;" id="res-title">Ajukan Jadwal Pertemuan</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:22px;">Lengkapi jadwal dan lokasi ruang publik untuk menghitung estimasi biaya.</p>
+
+          <form onsubmit="submitReservation(event)">
+            <div class="form-group">
+              <label class="form-label" for="res-name">Nama Pemesan</label>
+              <input type="text" id="res-name" required placeholder="Nama lengkap Anda">
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="res-date">Tanggal</label>
+                <input type="date" id="res-date" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="res-time">Jam Mulai</label>
+                <input type="time" id="res-time" required value="16:00">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="res-duration">Durasi Pertemuan</label>
+              <select id="res-duration" onchange="updateEstimate()">
+                <option value="1">1 Jam</option>
+                <option value="2" selected>2 Jam</option>
+                <option value="3">3 Jam</option>
+                <option value="4">4 Jam</option>
+                <option value="5">5 Jam</option>
+                <option value="6">6 Jam</option>
+                <option value="7">7 Jam</option>
+                <option value="8">8 Jam</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="res-location">Lokasi Pertemuan (Ruang Publik)</label>
+              <textarea id="res-location" rows="2" required placeholder="Contoh: Senayan City / Kafe di Jakarta Selatan"></textarea>
+            </div>
+
+            <div class="summary-lines" id="res-summary"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Konfirmasi Pengajuan Jadwal</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimalist Confirmation Modal -->
+  <div class="modal-backdrop" id="res-modal">
+    <div class="modal-box">
+      <div class="icon-square" style="margin-bottom:16px;" id="modal-check-icon"></div>
+      <h2 style="font-size:1.35rem; margin-bottom:8px;">Pengajuan Jadwal Tercatat</h2>
+      <p style="font-size:0.92rem; color:var(--text-body); margin-bottom:16px;">Rincian reservasi Anda telah disimpan. Tim kami akan memverifikasi ketersediaan jadwal Talent.</p>
+      <div class="summary-lines" id="modal-summary" style="margin-bottom:20px;"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('res-modal').classList.remove('open')">Tutup</button>
+        <a href="talent.html" class="btn btn-primary">Kembali ke Talent</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    MySweetie.renderHeader("talent");
+    MySweetie.renderFooter();
+
+    document.getElementById("back-link").insertAdjacentHTML("afterbegin", MySweetie.icon("arrowLeft", "icon icon-sm"));
+    document.getElementById("modal-check-icon").innerHTML = MySweetie.icon("check", "icon icon-lg");
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || localStorage.getItem("ms_minimal_talent") || "soffie";
+    const talent = MySweetie.TALENTS.find(t => t.id === id) || MySweetie.TALENTS[0];
+    localStorage.setItem("ms_minimal_talent", talent.id);
+
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("res-date").min = today;
+    document.getElementById("res-date").value = today;
+
+    document.getElementById("talent-quick-tabs").innerHTML = MySweetie.TALENTS.map(t => `
+      <a href="talent-detail.html?id=${MySweetie.esc(t.id)}" onclick="localStorage.setItem('ms_minimal_talent','${MySweetie.esc(t.id)}')" class="tab-chip ${t.id === talent.id ? 'active' : ''}">
+        ${MySweetie.esc(t.nama)}
+      </a>
+    `).join("");
+
+    document.getElementById("detail-left").innerHTML = `
+      <div class="detail-portrait">
+        <img src="${MySweetie.assetUrl(talent.foto)}" alt="Foto ${MySweetie.esc(talent.nama)}" style="object-position:${MySweetie.esc(talent.focusPos)};">
+      </div>
+
+      <div class="kicker" style="margin-bottom:8px;"><span class="kicker-dot"></span><span>${MySweetie.esc(talent.tagline)}</span></div>
+      <h1 class="page-title" style="margin-bottom:8px;">${MySweetie.esc(talent.nama)}</h1>
+      <p style="font-size:0.94rem; color:var(--text-muted); margin-bottom:20px;">
+        <span class="meta-inline">${MySweetie.icon("mapPin", "icon icon-sm")} ${MySweetie.esc(talent.kota)}</span>
+      </p>
+
+      <div class="detail-facts">
+        <div class="fact-box">
+          <small>Usia</small>
+          <strong>${talent.umur} Tahun</strong>
+        </div>
+        <div class="fact-box">
+          <small>Zodiak</small>
+          <strong>${MySweetie.esc(talent.zodiak)}</strong>
+        </div>
+        <div class="fact-box">
+          <small>Penilaian</small>
+          <strong>${MySweetie.esc(talent.rating)} / 5.0</strong>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem; margin-bottom:10px;">Tentang ${MySweetie.esc(talent.nama)}</h3>
+      <p style="margin-bottom:24px;">${MySweetie.esc(talent.bio)}</p>
+
+      <h3 style="font-size:1.05rem; margin-bottom:10px;">Minat &amp; Hobi</h3>
+      <div class="hobby-list" style="margin-bottom:28px;">
+        ${talent.hobi.map(h => `<span class="hobby-pill">${MySweetie.esc(h)}</span>`).join("")}
+      </div>
+
+      <div class="minimal-card" style="background:var(--bg-subtle); padding:20px 22px;">
+        <div style="display:flex; align-items:flex-start; gap:12px;">
+          ${MySweetie.icon("shield", "icon icon-lg")}
+          <div>
+            <strong style="display:block; color:var(--ink); margin-bottom:4px;">Privasi &amp; Etika Ruang Publik</strong>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Informasi kontak pribadi tidak ditampilkan di halaman publik. Seluruh agenda pertemuan wajib berlangsung di tempat umum yang nyaman.
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("res-title").textContent = "Ajukan Jadwal dengan " + talent.nama;
+
+    function updateEstimate() {
+      const dur = parseInt(document.getElementById("res-duration").value, 10) || 2;
+      const total = talent.tarif * dur;
+      document.getElementById("res-summary").innerHTML = `
+        <div class="summary-row"><span>Tarif Dasar</span><span>${MySweetie.formatRp(talent.tarif)} / jam</span></div>
+        <div class="summary-row"><span>Durasi Dipilih</span><span>${dur} Jam</span></div>
+        <div class="summary-row total"><span>Estimasi Total</span><span>${MySweetie.formatRp(total)}</span></div>
+      `;
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById("res-name").value.trim();
+      const date = document.getElementById("res-date").value;
+      const time = document.getElementById("res-time").value;
+      const dur = parseInt(document.getElementById("res-duration").value, 10) || 2;
+      const loc = document.getElementById("res-location").value.trim();
+      const total = talent.tarif * dur;
+
+      document.getElementById("modal-summary").innerHTML = `
+        <div class="summary-row"><span>Talent</span><strong>${MySweetie.esc(talent.nama)}</strong></div>
+        <div class="summary-row"><span>Pemesan</span><span>${MySweetie.esc(name)}</span></div>
+        <div class="summary-row"><span>Jadwal</span><span>${MySweetie.esc(date)} pukul ${MySweetie.esc(time)} (${dur} jam)</span></div>
+        <div class="summary-row"><span>Lokasi</span><span>${MySweetie.esc(loc)}</span></div>
+        <div class="summary-row total"><span>Estimasi Biaya</span><span>${MySweetie.formatRp(total)}</span></div>
+      `;
+      document.getElementById("res-modal").classList.add("open");
+    }
+
+    updateEstimate();
+  </script>
+</body>
+</html>
